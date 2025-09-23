@@ -22,50 +22,12 @@ body {
             font-size: 20px;
             font-weight: bold;
             cursor: pointer;
-            position: relative;
+            
         }
 
         .logo:hover {
             color: rgb(117, 255, 218);
         }
-        .logo::after {
-  content: attr(data-tooltip); /* gets text from data-tooltip */
-  position: absolute;
-  bottom: 125%; /* positions tooltip above the element */
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(0,0,0,0.8);
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 5px;
-  white-space: nowrap;
-  font-size: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 10;
-}
-
-/* Tooltip arrow */
-.logo::before {
-  content: "";
-  position: absolute;
-  bottom: 115%; /* slightly above the element */
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 5px;
-  border-style: solid;
-  border-color: rgba(0,0,0,0.8) transparent transparent transparent;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 10;
-}
-
-/* Show tooltip on hover */
-.logo:hover::after,
-.logo:hover::before {
-  opacity: 1;
-}
 
         .nav-links {
             display: flex;
@@ -139,15 +101,17 @@ body {
             border-radius: 50%;
             background-color: red;
             box-shadow: 0 0 10px red;
-            animation: blink-color 3s infinite alternate;
+            animation: blink-color 4s infinite alternate;
             z-index: 3;
         }
 
         @keyframes blink-color {
             0% { background-color: rgb(255, 0, 157); box-shadow: 0 0 10px rgb(255, 0, 157); }
-            33% { background-color: rgb(116, 5, 243); box-shadow: 0 0 10px rgb(116, 5, 243); }
-            66% { background-color: rgb(6, 216, 129); box-shadow: 0 0 10px rgb(6, 216, 129); }
-            100% { background-color: rgb(255, 174, 0); box-shadow: 0 0 10px rgb(255, 174, 0); }
+            25% { background-color: rgb(116, 5, 243); box-shadow: 0 0 10px rgb(116, 5, 243); }
+            50% { background-color: rgb(6, 216, 129); box-shadow: 0 0 10px rgb(6, 216, 129); }
+            75% { background-color: rgb(255, 174, 0); box-shadow: 0 0 10px rgb(255, 174, 0); }
+            100% { background-color: rgb(255, 47, 0); box-shadow: 0 0 10px rgb(255, 47, 0); }
+
         }
 
         .pfp {
