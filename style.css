@@ -22,11 +22,50 @@ body {
             font-size: 20px;
             font-weight: bold;
             cursor: pointer;
+            position: relative;
         }
 
         .logo:hover {
             color: rgb(117, 255, 218);
         }
+        .logo::after {
+  content: attr(data-tooltip); /* gets text from data-tooltip */
+  position: absolute;
+  bottom: 125%; /* positions tooltip above the element */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+/* Tooltip arrow */
+.logo::before {
+  content: "";
+  position: absolute;
+  bottom: 115%; /* slightly above the element */
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: rgba(0,0,0,0.8) transparent transparent transparent;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+/* Show tooltip on hover */
+.logo:hover::after,
+.logo:hover::before {
+  opacity: 1;
+}
 
         .nav-links {
             display: flex;
@@ -201,7 +240,7 @@ body {
             white-space: nowrap;
             overflow: hidden;
             border-right: none;
-            animation: typing 6s steps(18, end) forwards;
+            animation: typing 2.5s steps(22, end) forwards;
             vertical-align: bottom;
         }
 
